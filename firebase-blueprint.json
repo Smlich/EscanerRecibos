@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "MonthlyBatch": {
+      "title": "MonthlyBatch",
+      "description": "Monthly collection summary metadata storing how many receipts were received from the company and the commission rate (18%).",
+      "type": "object",
+      "properties": {
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month identifier in YYYY-MM format (e.g., 2026-12)."
+        },
+        "receivedReceiptsCount": {
+          "type": "integer",
+          "description": "Total number of paper receipts handed over by the company for this month."
+        },
+        "commissionPercent": {
+          "type": "number",
+          "description": "Commission percentage earned by the collector (default 18.0)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes for the monthly reconciliation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "monthKey",
+        "receivedReceiptsCount",
+        "commissionPercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Receipt": {
+      "title": "Receipt",
+      "description": "A photographed or manually entered company receipt belonging to a specific month.",
+      "type": "object",
+      "properties": {
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month identifier in YYYY-MM format."
+        },
+        "receiptNumber": {
+          "type": "string",
+          "description": "Optional receipt or invoice number printed on the slip."
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Optional reference ID to the corresponding ClientRecord document."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Customer full name."
+        },
+        "clientAddress": {
+          "type": "string",
+          "description": "Optional customer street address."
+        },
+        "clientZone": {
+          "type": "string",
+          "description": "Optional neighborhood or collection zone."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Total amount printed on the receipt."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["COLLECTED", "TO_RETURN"],
+          "description": "Whether the receipt was collected (COLLECTED) or needs to be returned unpaid (TO_RETURN)."
+        },
+        "dueDateText": {
+          "type": "string",
+          "description": "Optional date or due date text extracted from the receipt."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional collector notes."
+        },
+        "scannedByAi": {
+          "type": "boolean",
+          "description": "True if fields were extracted from a photograph via Gemini AI."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "monthKey",
+        "clientName",
+        "amount",
+        "status",
+        "scannedByAi",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClientRecord": {
+      "title": "ClientRecord",
+      "description": "Organized directory entry for a customer built automatically from scanned monthly receipts to streamline future collections.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Customer full name."
+        },
+        "normalizedName": {
+          "type": "string",
+          "description": "Lowercase trimmed customer name used for deduplication."
+        },
+        "address": {
+          "type": "string",
+          "description": "Optional street address."
+        },
+        "zone": {
+          "type": "string",
+          "description": "Optional neighborhood or route zone."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional phone number."
+        },
+        "routeOrder": {
+          "type": "integer",
+          "description": "Numeric collection route priority (0 = unassigned)."
+        },
+        "preferredDay": {
+          "type": "string",
+          "description": "Optional preferred collection day or time window."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional helpful tips for collecting from this client."
+        },
+        "lastMonthKey": {
+          "type": "string",
+          "description": "Optional YYYY-MM of the most recent receipt registered for this client."
+        },
+        "lastAmount": {
+          "type": "number",
+          "description": "Most recent receipt amount recorded for this client."
+        },
+        "totalReceiptsCount": {
+          "type": "integer",
+          "description": "Cumulative count of receipts registered for this client."
+        },
+        "collectedCount": {
+          "type": "integer",
+          "description": "Cumulative count of collected receipts for this client."
+        },
+        "returnedCount": {
+          "type": "integer",
+          "description": "Cumulative count of returned unpaid receipts for this client."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "name",
+        "normalizedName",
+        "routeOrder",
+        "lastAmount",
+        "totalReceiptsCount",
+        "collectedCount",
+        "returnedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/months/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthlyBatch" },
+      "description": "Per-user monthly batch configuration storing how many receipts were received from the company."
+    },
+    "/users/{userId}/receipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/Receipt" },
+      "description": "Per-user photographed or manually entered receipts across all months."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientRecord" },
+      "description": "Per-user organized client directory built from scanned receipts."
+    }
+  }
+}

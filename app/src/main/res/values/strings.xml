@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">Mi Cobranza</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Mi Cobranza</string>
+    <string name="auth_subtitle">Fotografiá tus boletas, calculá tu 18% al instante y organizá tus clientes cada mes.</string>
+    <string name="auth_sign_in_google">Ingresar con Google</string>
+    <string name="auth_loading">Ingresando…</string>
+    <string name="auth_footer_note">Tus boletas y clientes quedan guardados de forma segura en tu cuenta.</string>
+    <string name="auth_hero_desc">Ilustración de una persona escaneando una boleta con el teléfono</string>
+
+    <!-- Navigation -->
+    <string name="nav_summary">Resumen</string>
+    <string name="nav_receipts">Boletas</string>
+    <string name="nav_clients">Clientes</string>
+    <string name="action_sign_out">Salir</string>
+    <string name="action_sign_out_confirm_title">¿Cerrar sesión?</string>
+    <string name="action_sign_out_confirm_body">Podrás volver a entrar cuando quieras con tu cuenta de Google. Tus datos siguen guardados.</string>
+
+    <!-- Summary / Calculator -->
+    <string name="cta_photo_receipt">SACAR FOTO A BOLETA</string>
+    <string name="cta_manual_receipt">Cargar boleta a mano</string>
+    <string name="section_monthly_calc">Cuentas del mes</string>
+    <string name="label_total_collected">Total cobrado (100%)</string>
+    <string name="label_commission_18">Mi ganancia (18%)</string>
+    <string name="label_difference_company">Diferencia a rendir (82%)</string>
+    <string name="label_to_return_amount">Monto en boletas a devolver</string>
+
+    <!-- Receipt Batch Verification -->
+    <string name="section_batch_control">Control de boletas recibidas</string>
+    <string name="label_received_from_company">Recibidas de la empresa</string>
+    <string name="label_collected_count">Cobradas</string>
+    <string name="label_to_return_count">Para devolver</string>
+    <string name="label_missing_count">Faltan controlar</string>
+    <string name="label_extra_count">De más</string>
+    <string name="action_edit_received">Cambiar cantidad</string>
+    <string name="dialog_received_title">Boletas recibidas de la empresa</string>
+    <string name="dialog_received_hint">Cantidad total de recibos del mes</string>
+
+    <!-- Scanner & Form -->
+    <string name="scanner_title">Agregar boleta</string>
+    <string name="scanner_take_photo">Sacar foto con la cámara</string>
+    <string name="scanner_pick_photo">Elegir foto guardada</string>
+    <string name="scanner_manual_only">Escribir los datos a mano</string>
+    <string name="scanner_reading">Leyendo la boleta con IA…</string>
+    <string name="scanner_reading_hint">Esperá unos segundos mientras leemos el cliente y el monto.</string>
+    <string name="scanner_camera_permission_denied">Necesitamos permiso de cámara para fotografiar boletas. También podés elegir una foto guardada o escribir los datos.</string>
+    <string name="field_client_name">Nombre del cliente</string>
+    <string name="field_amount">Monto a cobrar ($)</string>
+    <string name="field_receipt_number">Número de boleta (opcional)</string>
+    <string name="field_address">Dirección (opcional)</string>
+    <string name="field_zone">Barrio o zona (opcional)</string>
+    <string name="field_due_date">Fecha o vencimiento (opcional)</string>
+    <string name="field_notes">Notas para recordar (opcional)</string>
+    <string name="status_collected">Cobrada</string>
+    <string name="status_to_return">Para devolver</string>
+    <string name="action_save_receipt">GUARDAR BOLETA</string>
+    <string name="action_update_receipt">GUARDAR CAMBIOS</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_save">Guardar</string>
+
+    <!-- Receipts Screen -->
+    <string name="filter_all">Todas</string>
+    <string name="filter_collected">Cobradas</string>
+    <string name="filter_to_return">A devolver</string>
+    <string name="empty_receipts_title">Todavía no hay boletas este mes</string>
+    <string name="empty_receipts_body">Tocá el botón grande para sacar una foto a tu primera boleta o cargarla a mano.</string>
+
+    <!-- Clients Screen -->
+    <string name="clients_search_hint">Buscar cliente, barrio o dirección…</string>
+    <string name="clients_add_button">Nuevo cliente</string>
+    <string name="clients_sort_route">Por orden</string>
+    <string name="clients_sort_zone">Por zona</string>
+    <string name="clients_sort_pending">Pendientes</string>
+    <string name="clients_sort_name">A - Z</string>
+    <string name="empty_clients_title">Tu base de clientes se arma sola</string>
+    <string name="empty_clients_body">Cada vez que escanees o cargues una boleta, el cliente se guarda aquí organizado para facilitar las cobranzas de los próximos meses.</string>
+    <string name="client_paid_this_month">Cobrado este mes</string>
+    <string name="client_returned_this_month">Para devolver este mes</string>
+    <string name="client_pending_this_month">Sin registrar este mes</string>
+    <string name="field_phone">Teléfono (opcional)</string>
+    <string name="field_route_order">Orden de visita (número)</string>
+    <string name="field_preferred_day">Mejor día u horario (opcional)</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Mi Cobranza",
+  "description": "App sencilla con botones grandes para fotografiar boletas, calcular el total cobrado, el 18% de comisión y la diferencia, verificar recibos recibidos y organizar una base de datos mensual de clientes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
